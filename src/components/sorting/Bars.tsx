@@ -28,7 +28,7 @@ export default function Bars({ step, max, showValues, className }: Props) {
         return (
           <div key={i} className="relative flex h-full min-w-0 flex-1 items-end" style={{ background: inRange ? "var(--v-range)" : undefined }}>
             <div
-              className="w-full rounded-t-[3px] transition-[height,background-color] duration-150 ease-out"
+              className="w-full rounded-t-[3px] transition-[height] duration-150 ease-out"
               style={{ height: `${Math.max(2, (v / max) * 100)}%`, background: color }}
             />
             {showValues && (

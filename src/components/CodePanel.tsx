@@ -53,8 +53,12 @@ export default function CodePanel({ code, line, title = "Python" }: Props) {
     if (!box || !line) return;
     const el = box.querySelector<HTMLElement>(`[data-line="${line}"]`);
     if (!el) return;
+    // Only scroll when the line leaves the visible area (keeps fast playback calm).
+    const margin = el.offsetHeight * 2;
+    const visible = el.offsetTop >= box.scrollTop + margin && el.offsetTop + el.offsetHeight <= box.scrollTop + box.clientHeight - margin;
+    if (visible) return;
     const top = el.offsetTop - box.clientHeight / 2 + el.offsetHeight / 2;
-    box.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+    box.scrollTo({ top: Math.max(0, top) });
   }, [line]);
 
   return (
@@ -63,7 +67,7 @@ export default function CodePanel({ code, line, title = "Python" }: Props) {
         <span className="font-medium uppercase tracking-wide">{title}</span>
         {line > 0 && <span className="tabular-nums">line {line}</span>}
       </div>
-      <div ref={boxRef} className="relative max-h-[22rem] overflow-auto py-2 font-mono text-[14px] leading-[1.6] sm:text-[15px]">
+      <div ref={boxRef} className="relative max-h-[22rem] overflow-auto py-2 font-mono text-[14px] leading-[1.6] sm:text-[15px] lg:text-[14px]">
         {lines.map((toks, i) => {
           const n = i + 1;
           const active = n === line;

@@ -450,7 +450,7 @@ export function randomArray(n: number, min = 5, max = 100): number[] {
 export function seededArray(n: number, seed = 7, min = 5, max = 100): number[] {
   let s = seed;
   return Array.from({ length: n }, () => {
-    s = (s * 1103515245 + 12345) & 0x7fffffff;
-    return min + (s % (max - min + 1));
+    s = (Math.imul(s, 1103515245) + 12345) & 0x7fffffff;
+    return min + ((s >>> 8) % (max - min + 1));
   });
 }

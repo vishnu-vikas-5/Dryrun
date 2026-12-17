@@ -110,7 +110,7 @@ export default function PathfindingVisualizer() {
   const done = player.atEnd;
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_26rem]">
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_28rem]">
       <section className="flex min-w-0 flex-col gap-3">
         <div className="flex gap-1 overflow-x-auto rounded-xl bg-surface-2 p-1 text-sm [scrollbar-width:none]">
           {PATH_ORDER.map((id) => (
