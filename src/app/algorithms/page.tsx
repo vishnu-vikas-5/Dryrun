@@ -27,6 +27,16 @@ const GROUPS = [
       ["A*", "astar"],
     ],
   },
+  {
+    title: "Backtracking",
+    href: "/algorithms/backtracking",
+    desc: "A decision tree grows as choices are made, explored, taken back and pruned.",
+    items: [
+      ["N-Queens", "nqueens"],
+      ["Subsets", "subsets"],
+      ["Permutations", "permutations"],
+    ],
+  },
 ];
 
 export default function AlgorithmsPage() {
