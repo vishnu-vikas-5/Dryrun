@@ -168,7 +168,9 @@ export default function CodeVisualizer() {
   const togglePin = (v: ScopeVar) => setPins((p) => ({ ...p, [v.key]: !isPinned(v) }));
   const pinned = vars.filter(isPinned);
 
-  const output = trace ? trace.stdout.slice(0, step ? step.out : trace.stdout.length) : "";
+  // At the last step the program has finished, so show everything it printed
+  // (output written after the last traced line, like a final print, included).
+  const output = trace ? (atLast || !step ? trace.stdout : trace.stdout.slice(0, step.out)) : "";
   const fnName = step && step.stack.length ? step.stack[step.stack.length - 1].name : null;
 
   const langInfo = LANGUAGES[lang];
@@ -203,6 +205,7 @@ export default function CodeVisualizer() {
           {" · "}returns <span className="font-mono text-fg">{preview(step.ret)}</span>
         </>
       ) : null}
+      {atLast && !error && !trace?.stopped ? " · program finished" : ""}
     </span>
   ) : null;
 
@@ -317,7 +320,9 @@ export default function CodeVisualizer() {
           {step && (
             <div className="flex flex-col gap-4">
               {pinned.length === 0 ? (
-                <p className="rounded-2xl border border-dashed border-border px-4 py-6 text-center text-sm text-muted">Nothing to draw yet. Click a variable below to pin it here.</p>
+                <p className="rounded-2xl border border-dashed border-border px-4 py-6 text-center text-sm text-muted">
+                  {vars.length === 0 ? "Drawings appear here once your code creates lists, grids, graphs or trees." : "Click a variable below to pin a drawing of it here."}
+                </p>
               ) : (
                 pinned.map((v) => (
                   <Card
