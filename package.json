@@ -6,10 +6,14 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "vitest run",
+    "predev": "node scripts/copy-vendor.mjs",
+    "prebuild": "node scripts/copy-vendor.mjs"
   },
   "dependencies": {
     "@monaco-editor/react": "^4.7.0",
+    "geist": "^1.10.0",
     "monaco-editor": "^0.58.0",
     "next": "15.5.31",
     "pyodide": "^314.0.8",
