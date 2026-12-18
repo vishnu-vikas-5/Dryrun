@@ -107,9 +107,90 @@ body {
   overflow-x: hidden;
 }
 
-/* range inputs */
+/* range inputs: a thin ink rule with a square handle */
 input[type="range"] {
-  accent-color: var(--accent);
+  -webkit-appearance: none;
+  appearance: none;
+  height: 20px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"]:disabled {
+  cursor: default;
+  opacity: 0.5;
+}
+input[type="range"]::-webkit-slider-runnable-track {
+  height: 2px;
+  background: var(--border);
+}
+input[type="range"]::-moz-range-track {
+  height: 2px;
+  background: var(--border);
+}
+input[type="range"]::-moz-range-progress {
+  height: 2px;
+  background: var(--fg);
+}
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 12px;
+  height: 16px;
+  margin-top: -7px;
+  border-radius: 2px;
+  background: var(--fg);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--fg);
+}
+input[type="range"]::-moz-range-thumb {
+  width: 10px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--fg);
+  border: 2px solid var(--surface);
+  box-shadow: 0 0 0 1px var(--fg);
+}
+input[type="range"]:hover::-webkit-slider-thumb,
+input[type="range"]:focus-visible::-webkit-slider-thumb {
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+input[type="range"]:hover::-moz-range-thumb {
+  background: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+/* select boxes */
+select {
+  border-radius: 5px;
+}
+
+/* underline tabs for picking an algorithm */
+.tabs {
+  display: flex;
+  gap: 1.25rem;
+  overflow-x: auto;
+  border-bottom: 1px solid var(--border);
+  scrollbar-width: none;
+}
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+.tab {
+  flex-shrink: 0;
+  margin-bottom: -1px;
+  padding: 0.5rem 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  transition: color 0.15s, border-color 0.15s;
+}
+.tab:hover {
+  color: var(--fg);
+}
+.tab[aria-selected="true"] {
+  color: var(--fg);
+  border-color: var(--accent);
 }
 
 .card {
