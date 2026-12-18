@@ -25,7 +25,7 @@ export default function GridViz({ value, prev, scope }: Props) {
 
   return (
     <div className="overflow-x-auto">
-      <div className="inline-grid gap-px rounded-md border border-border bg-border p-px" style={{ gridTemplateColumns: `repeat(${cols}, ${cell})`, width: cols > 16 ? "100%" : undefined }}>
+      <div className="inline-grid gap-px rounded-[4px] border border-border bg-border p-px" style={{ gridTemplateColumns: `repeat(${cols}, ${cell})`, width: cols > 16 ? "100%" : undefined }}>
         {rows.map((row, r) =>
           Array.from({ length: cols }, (_, c) => {
             const x = row[c];

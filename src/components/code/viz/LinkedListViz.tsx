@@ -34,7 +34,7 @@ export default function LinkedListViz({ name, value, scope }: { name: string; va
               <div className="flex flex-col items-center">
                 <span className="mb-1 h-4 whitespace-nowrap font-mono text-[11px] font-semibold text-accent">{labels?.join(",") ?? ""}</span>
                 <div
-                  className="flex h-10 items-stretch overflow-hidden rounded-md border font-mono text-sm"
+                  className="flex h-10 items-stretch overflow-hidden rounded-[4px] border font-mono text-sm"
                   style={{ borderColor: labels ? "var(--v-active)" : "var(--border)", background: labels ? "var(--accent-soft)" : "var(--surface)" }}
                 >
                   <span className="grid min-w-9 place-items-center px-2">{n.label}</span>

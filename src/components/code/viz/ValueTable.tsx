@@ -13,7 +13,7 @@ export default function ValueTable({ value }: { value: Value }) {
   const more = (value.t === "dict" || value.t === "list" || value.t === "tuple" || value.t === "set" || value.t === "deque") && value.len > rows.length ? value.len - rows.length : 0;
   if (!rows.length) return <p className="font-mono text-sm text-muted">{preview(value)} (empty)</p>;
   return (
-    <div className="max-h-64 overflow-auto rounded-md border border-border">
+    <div className="max-h-64 overflow-auto rounded-[4px] border border-border">
       <table className="w-full text-left font-mono text-[13px]">
         <thead className="sticky top-0 bg-surface-2 text-xs text-muted">
           <tr>

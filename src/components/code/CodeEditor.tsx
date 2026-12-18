@@ -152,6 +152,8 @@ export default function CodeEditor({ value, onChange, language, currentLine, err
         lineHeight: Math.round(fontSize * 1.55),
         fontFamily,
         minimap: { enabled: false },
+        bracketPairColorization: { enabled: false },
+        guides: { bracketPairs: false, indentation: true },
         glyphMargin: true,
         lineNumbersMinChars: 3,
         scrollBeyondLastLine: false,

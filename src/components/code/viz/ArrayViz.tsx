@@ -60,7 +60,7 @@ export default function ArrayViz({ value, prev, scope }: Props) {
             return (
               <div
                 key={i}
-                className="-ml-px grid h-11 min-w-11 place-items-center border px-1.5 font-mono text-[15px] transition-colors duration-150 first:ml-0 first:rounded-l-lg last:rounded-r-lg"
+                className="-ml-px grid h-11 min-w-11 place-items-center border px-1.5 font-mono text-[15px] transition-colors duration-150 first:ml-0 first:rounded-l-[4px] last:rounded-r-[4px]"
                 style={{
                   borderColor: ptr ? "var(--v-active)" : "var(--border)",
                   background: changed ? "color-mix(in srgb, var(--v-swap) 22%, var(--surface))" : ptr ? "var(--accent-soft)" : "var(--surface)",

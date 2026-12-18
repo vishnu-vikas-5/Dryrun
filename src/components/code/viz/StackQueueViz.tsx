@@ -12,7 +12,7 @@ export default function StackQueueViz({ value, kind }: { value: Value; kind: "st
         {shown.map((x, i) => (
           <div key={it.length - 1 - i} className="flex items-center gap-2">
             <div
-              className="min-w-24 rounded-md border px-3 py-1.5 text-center font-mono text-sm"
+              className="min-w-24 rounded-[4px] border px-3 py-1.5 text-center font-mono text-sm"
               style={{
                 borderColor: i === 0 ? "var(--v-active)" : "var(--border)",
                 background: i === 0 ? "var(--accent-soft)" : "var(--surface)",
@@ -33,7 +33,7 @@ export default function StackQueueViz({ value, kind }: { value: Value; kind: "st
         {it.map((x, i) => (
           <div key={i} className="flex flex-col items-center gap-1">
             <div
-              className="min-w-11 rounded-md border px-2.5 py-1.5 text-center font-mono text-sm"
+              className="min-w-11 rounded-[4px] border px-2.5 py-1.5 text-center font-mono text-sm"
               style={{
                 borderColor: i === 0 ? "var(--v-active)" : "var(--border)",
                 background: i === 0 ? "var(--accent-soft)" : i === it.length - 1 ? "color-mix(in srgb, var(--v-frontier) 30%, var(--surface))" : "var(--surface)",

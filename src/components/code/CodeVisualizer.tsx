@@ -22,7 +22,7 @@ function Card({ title, right, children, className }: { title?: React.ReactNode; 
     <section className={`card min-w-0 p-3 sm:p-4 ${className ?? ""}`}>
       {(title || right) && (
         <div className="-mx-3 -mt-3 mb-3 flex min-h-10 items-center gap-2 border-b border-border px-3 py-1.5 sm:-mx-4 sm:-mt-4 sm:px-4">
-          {title && <h2 className="label">{title}</h2>}
+          {title && <h2 className={typeof title === "string" ? "label" : "text-sm"}>{title}</h2>}
           <div className="ml-auto flex items-center gap-1">{right}</div>
         </div>
       )}
@@ -210,7 +210,7 @@ export default function CodeVisualizer() {
   ) : null;
 
   return (
-    <main className="mx-auto w-full max-w-[1500px] flex-1 px-4 py-5 sm:px-6 sm:py-6">
+    <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-5 sm:px-6 sm:py-6">
       {/* Toolbar */}
       <div className="mb-4 flex flex-wrap items-end gap-2 sm:mb-5">
         <div className="mr-auto pb-0.5">
