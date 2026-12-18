@@ -19,10 +19,10 @@ type Runtime = "idle" | "loading" | "ready" | "failed";
 
 function Card({ title, right, children, className }: { title?: React.ReactNode; right?: React.ReactNode; children: React.ReactNode; className?: string }) {
   return (
-    <section className={`min-w-0 rounded-2xl border border-border bg-surface p-3 sm:p-4 ${className ?? ""}`}>
+    <section className={`card min-w-0 p-3 sm:p-4 ${className ?? ""}`}>
       {(title || right) && (
-        <div className="mb-2 flex items-center gap-2">
-          {title && <h2 className="text-sm font-semibold">{title}</h2>}
+        <div className="-mx-3 -mt-3 mb-3 flex min-h-10 items-center gap-2 border-b border-border px-3 py-1.5 sm:-mx-4 sm:-mt-4 sm:px-4">
+          {title && <h2 className="label">{title}</h2>}
           <div className="ml-auto flex items-center gap-1">{right}</div>
         </div>
       )}
@@ -210,10 +210,13 @@ export default function CodeVisualizer() {
   ) : null;
 
   return (
-    <main className="mx-auto w-full max-w-[1500px] px-3 py-4 sm:px-4">
+    <main className="mx-auto w-full max-w-[1500px] flex-1 px-4 py-5 sm:px-6 sm:py-6">
       {/* Toolbar */}
-      <div className="mb-3 flex flex-wrap items-center gap-2">
-        <h1 className="mr-auto text-lg font-semibold sm:text-xl">Visualize my code</h1>
+      <div className="mb-4 flex flex-wrap items-end gap-2 sm:mb-5">
+        <div className="mr-auto pb-0.5">
+          <p className="label">Chapter 04</p>
+          <h1 className="mt-1 font-serif text-3xl leading-none sm:text-4xl">Visualize my code</h1>
+        </div>
         <label className="sr-only" htmlFor="dr-lang">
           Language
         </label>
@@ -221,7 +224,7 @@ export default function CodeVisualizer() {
           id="dr-lang"
           value={lang}
           onChange={(e) => setLang(e.target.value as Language)}
-          className="h-10 rounded-xl border border-border bg-surface px-3 text-sm"
+          className="h-10 border border-border bg-surface px-2.5 text-sm"
         >
           {Object.values(LANGUAGES).map((l) => (
             <option key={l.id} value={l.id} disabled={!l.available}>
@@ -234,19 +237,19 @@ export default function CodeVisualizer() {
             type="button"
             onClick={() => setExamplesOpen((o) => !o)}
             aria-expanded={examplesOpen}
-            className="h-10 rounded-xl border border-border bg-surface px-4 text-sm hover:bg-surface-2"
+            className="btn h-10 px-4 text-sm"
           >
-            Examples
+            Examples <span aria-hidden="true" className="text-xs text-muted">▾</span>
           </button>
           {examplesOpen && (
             <>
               <button type="button" aria-label="Close examples" className="fixed inset-0 z-30 cursor-default" onClick={() => setExamplesOpen(false)} />
-              <ul className="absolute right-0 z-40 mt-2 w-[min(22rem,calc(100vw-1.5rem))] overflow-hidden rounded-2xl border border-border bg-surface shadow-xl">
+              <ul className="absolute right-0 z-40 mt-1.5 w-[min(22rem,calc(100vw-2rem))] overflow-hidden rounded-[6px] border border-fg bg-surface shadow-[4px_4px_0_0_var(--border)]">
                 {EXAMPLES.map((ex) => (
                   <li key={ex.id}>
-                    <button type="button" onClick={() => loadExample(ex)} className="block w-full px-4 py-3 text-left hover:bg-surface-2">
+                    <button type="button" onClick={() => loadExample(ex)} className="block w-full border-b border-border px-4 py-3 text-left hover:bg-surface-2">
                       <span className="block text-sm font-medium">{ex.title}</span>
-                      <span className="block text-xs text-muted">{ex.blurb}</span>
+                      <span className="mt-0.5 block text-xs text-muted">{ex.blurb}</span>
                     </button>
                   </li>
                 ))}
@@ -254,14 +257,14 @@ export default function CodeVisualizer() {
             </>
           )}
         </div>
-        <button type="button" onClick={shareLink} className="h-10 rounded-xl border border-border bg-surface px-4 text-sm hover:bg-surface-2">
+        <button type="button" onClick={shareLink} className="btn h-10 px-4 text-sm">
           {share === "copied" ? "Link copied" : share === "failed" ? "Couldn't share" : "Share"}
         </button>
         <button
           type="button"
           onClick={run}
           disabled={running || !langInfo.available || runtime === "failed"}
-          className="h-10 rounded-xl bg-accent px-5 text-sm font-medium text-accent-fg hover:opacity-90 disabled:opacity-60"
+          className="btn btn-ink h-10 px-5 text-sm"
           title="Run and visualize (Ctrl/Cmd + Enter)"
         >
           {runLabel}
@@ -269,29 +272,30 @@ export default function CodeVisualizer() {
       </div>
 
       {!langInfo.available && (
-        <p className="mb-3 rounded-xl border border-border bg-surface-2 px-4 py-3 text-sm">{langInfo.label.replace(" (soon)", "")} support is coming later. Switch back to Python to run code.</p>
+        <p className="mb-3 rounded-[5px] border border-border bg-surface-2 px-4 py-3 text-sm">{langInfo.label.replace(" (soon)", "")} support is coming later. Switch back to Python to run code.</p>
       )}
       {runtime === "failed" && (
-        <p className="mb-3 rounded-xl border border-border bg-surface-2 px-4 py-3 text-sm">
+        <p className="mb-3 rounded-[5px] border border-border bg-surface-2 px-4 py-3 text-sm">
           Python couldn&apos;t start in this browser ({loadMsg}). Reload the page to try again.
         </p>
       )}
 
-      <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
         {/* Visualization column (first on phones) */}
         <div className="order-1 flex min-w-0 flex-col gap-4 lg:order-2">
           <Card>
             {banner && (
               <div
                 role="status"
-                className="mb-3 flex flex-wrap items-center gap-2 rounded-xl px-3 py-2 text-sm"
+                className="mb-3 flex flex-wrap items-center gap-2 rounded-[4px] border-l-2 px-3 py-2 text-sm"
                 style={{
-                  background: banner.tone === "error" ? "color-mix(in srgb, var(--v-swap) 14%, transparent)" : "color-mix(in srgb, var(--v-compare) 18%, transparent)",
+                  background: banner.tone === "error" ? "color-mix(in srgb, var(--v-swap) 12%, transparent)" : "color-mix(in srgb, var(--v-compare) 16%, transparent)",
+                  borderColor: banner.tone === "error" ? "var(--v-swap)" : "var(--v-compare)",
                 }}
               >
                 <span className="min-w-0 flex-1">{banner.text}</span>
                 {"jump" in banner && banner.jump && !atLast && (
-                  <button type="button" className="rounded-lg border border-border bg-surface px-2 py-1 text-xs" onClick={() => setIndex(steps.length - 1)}>
+                  <button type="button" className="btn h-7 px-2 text-xs" onClick={() => setIndex(steps.length - 1)}>
                     Go to error
                   </button>
                 )}
@@ -309,7 +313,7 @@ export default function CodeVisualizer() {
                   type="button"
                   onClick={run}
                   disabled={running || !langInfo.available || runtime === "failed"}
-                  className="mt-3 rounded-xl bg-accent px-5 py-2.5 text-sm font-medium text-accent-fg hover:opacity-90 disabled:opacity-60 lg:hidden"
+                  className="btn btn-ink mt-3 h-10 px-5 text-sm lg:hidden"
                 >
                   {runLabel}
                 </button>
@@ -320,7 +324,7 @@ export default function CodeVisualizer() {
           {step && (
             <div className="flex flex-col gap-4">
               {pinned.length === 0 ? (
-                <p className="rounded-2xl border border-dashed border-border px-4 py-6 text-center text-sm text-muted">
+                <p className="rounded-[6px] border border-dashed border-border px-4 py-6 text-center text-sm text-muted">
                   {vars.length === 0 ? "Drawings appear here once your code creates lists, grids, graphs or trees." : "Click a variable below to pin a drawing of it here."}
                 </p>
               ) : (
@@ -339,7 +343,7 @@ export default function CodeVisualizer() {
                       <button
                         type="button"
                         onClick={() => togglePin(v)}
-                        className="grid h-8 w-8 place-items-center rounded-lg text-muted hover:bg-surface-2 hover:text-fg"
+                        className="grid h-8 w-8 place-items-center rounded-[5px] text-muted hover:bg-surface-2 hover:text-fg"
                         aria-label={`Unpin ${v.name}`}
                         title="Unpin"
                       >
@@ -363,7 +367,7 @@ export default function CodeVisualizer() {
                     {[...step.stack].reverse().map((f, i) => (
                       <li
                         key={step.stack.length - i}
-                        className={`flex items-center justify-between gap-2 rounded-lg px-2 py-1.5 font-mono text-sm ${i === 0 ? "bg-accent-soft" : ""}`}
+                        className={`flex items-center justify-between gap-2 border-l-2 px-2 py-1.5 font-mono text-sm ${i === 0 ? "border-accent bg-surface-2" : "border-border"}`}
                       >
                         <span className="truncate">{f.name === "<module>" ? "main program" : `${f.name}()`}</span>
                         <span className="shrink-0 text-xs text-muted">line {f.line}</span>
@@ -378,7 +382,7 @@ export default function CodeVisualizer() {
 
         {/* Code column */}
         <div className="order-2 flex min-w-0 flex-col gap-4 lg:order-1">
-          <div className="h-[55vh] min-h-[320px] overflow-hidden rounded-2xl border border-border bg-surface lg:h-[calc(100dvh-14rem)] lg:min-h-[480px]">
+          <div className="h-[55vh] min-h-[320px] overflow-hidden rounded-[6px] border border-border bg-surface lg:h-[calc(100dvh-15rem)] lg:min-h-[480px]">
             <CodeEditor
               value={code}
               onChange={onCodeChange}
@@ -433,7 +437,7 @@ function VariablesTable({
     <div className="flex flex-col gap-3">
       {groups.map(([label, list]) => (
         <div key={label || "g"}>
-          {label && <p className="mb-1 text-xs font-medium uppercase tracking-wide text-muted">{label}</p>}
+          {label && <p className="label mb-1">{label}</p>}
           <ul className="flex flex-col">
             {list.map((v) => {
               const prev = prevScope[v.name];
@@ -446,7 +450,7 @@ function VariablesTable({
                     onClick={() => onToggle(v)}
                     aria-pressed={on}
                     title={on ? "Unpin drawing" : "Pin a drawing of this variable"}
-                    className="flex w-full items-start gap-2 rounded-lg px-2 py-1.5 text-left hover:bg-surface-2"
+                    className="flex w-full items-start gap-2 rounded-[4px] px-2 py-1.5 text-left hover:bg-surface-2"
                   >
                     <span className={`mt-0.5 shrink-0 ${on ? "text-accent" : "text-muted opacity-50"}`}>
                       <PinIcon on={on} />
