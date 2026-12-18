@@ -2,7 +2,7 @@
 // Pages and our own scripts: network first, falling back to cache.
 // Hashed build files and pinned libraries (Pyodide, Monaco): cache first.
 // Bump VERSION when a pinned library version changes.
-const VERSION = "dryrun-v3";
+const VERSION = "dryrun-v4";
 const PRECACHE = ["/", "/algorithms", "/algorithms/sorting", "/algorithms/pathfinding", "/algorithms/backtracking", "/code"];
 
 self.addEventListener("install", (event) => {
