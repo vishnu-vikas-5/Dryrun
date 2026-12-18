@@ -12,21 +12,22 @@ const NAV = [
 export default function SiteHeader() {
   const path = usePathname();
   return (
-    <header className="sticky top-0 z-30 border-b border-border bg-bg/85 backdrop-blur">
-      <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-3 sm:px-5">
-        <Link href="/" className="mr-2 flex items-center gap-2 font-semibold tracking-tight">
+    <header className="sticky top-0 z-30 border-b border-border bg-bg/90 backdrop-blur-sm">
+      <div className="mx-auto flex h-14 max-w-7xl items-center gap-5 px-4 sm:px-6">
+        <Link href="/" className="flex items-center gap-2.5" aria-label="Dryrun home">
           <Logo />
-          <span>Dryrun</span>
+          <span className="font-mono text-[15px] font-medium tracking-tight">dryrun</span>
         </Link>
-        <nav className="flex items-center gap-1 text-sm">
+        <nav className="flex h-full items-stretch gap-4 text-sm sm:gap-5">
           {NAV.map((n) => {
             const active = path?.startsWith(n.href);
             return (
               <Link
                 key={n.href}
                 href={n.href}
-                className={`rounded-lg px-2.5 py-1.5 ${
-                  active ? "bg-accent-soft text-accent" : "text-muted hover:bg-surface-2 hover:text-fg"
+                aria-current={active ? "page" : undefined}
+                className={`flex items-center border-b-2 pt-0.5 transition-colors ${
+                  active ? "border-accent text-fg" : "border-transparent text-muted hover:text-fg"
                 }`}
               >
                 {n.label}
