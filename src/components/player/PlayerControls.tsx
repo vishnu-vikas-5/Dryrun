@@ -4,14 +4,15 @@ import type { StepPlayer } from "./useStepPlayer";
 
 const SPEEDS = [0.5, 1, 2, 4, 8, 16, 32, 64, 120];
 
-function Btn(props: React.ButtonHTMLAttributes<HTMLButtonElement> & { label: string }) {
-  const { label, children, className, ...rest } = props;
+function Btn(props: React.ButtonHTMLAttributes<HTMLButtonElement> & { label: string; primary?: boolean }) {
+  const { label, children, className, primary, ...rest } = props;
+  const look = primary ? "mx-1 w-12 bg-fg text-bg hover:bg-accent hover:text-accent-fg" : "w-10 text-fg hover:bg-surface-2";
   return (
     <button
       type="button"
       aria-label={label}
       title={label}
-      className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-fg hover:bg-surface-2 disabled:opacity-40 ${className ?? ""}`}
+      className={`grid h-10 shrink-0 place-items-center rounded-[5px] transition-colors disabled:pointer-events-none disabled:opacity-35 ${look} ${className ?? ""}`}
       {...rest}
     >
       {children}
@@ -66,7 +67,7 @@ export default function PlayerControls({ player, caption, keyboard = true }: Pro
           label={p.playing ? "Pause (space)" : "Play (space)"}
           onClick={p.toggle}
           disabled={disabled}
-          className="h-11 w-11 bg-accent text-accent-fg hover:bg-accent hover:opacity-90"
+          primary
         >
           {p.playing ? (
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>
@@ -77,8 +78,8 @@ export default function PlayerControls({ player, caption, keyboard = true }: Pro
         <Btn label="Step forward (→)" onClick={p.stepForward} disabled={disabled || p.atEnd}>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6v12l9-6zM16 6h2v12h-2z" /></svg>
         </Btn>
-        <div className="ml-auto flex items-center gap-2 text-xs text-muted">
-          <label htmlFor="dr-speed" className="hidden sm:inline">Speed</label>
+        <div className="ml-auto flex items-center gap-2 font-mono text-xs text-muted">
+          <label htmlFor="dr-speed" className="hidden sm:inline">speed</label>
           <input
             id="dr-speed"
             type="range"
@@ -107,11 +108,16 @@ export default function PlayerControls({ player, caption, keyboard = true }: Pro
           className="w-full"
           aria-label="Timeline"
         />
-        <span className="shrink-0 text-xs tabular-nums text-muted">
+        <span className="shrink-0 font-mono text-xs tabular-nums text-muted">
           {p.total === 0 ? "0 / 0" : `${p.index + 1} / ${p.total}`}
         </span>
       </div>
-      {caption != null && <div className="min-h-[1.5rem] text-sm text-muted">{caption}</div>}
+      {caption != null && (
+        <div className="flex min-h-[1.5rem] gap-2 text-[15px] leading-snug">
+          <span aria-hidden="true" className="select-none font-mono text-accent">›</span>
+          <span className="min-w-0">{caption}</span>
+        </div>
+      )}
     </div>
   );
 }

@@ -63,9 +63,9 @@ export default function CodePanel({ code, line, title = "Python" }: Props) {
 
   return (
     <div className="card overflow-hidden">
-      <div className="flex items-center justify-between border-b border-border px-3 py-2 text-xs text-muted">
-        <span className="font-medium uppercase tracking-wide">{title}</span>
-        {line > 0 && <span className="tabular-nums">line {line}</span>}
+      <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
+        <span className="label">{title}</span>
+        {line > 0 && <span className="font-mono text-xs tabular-nums text-muted">line {line}</span>}
       </div>
       <div ref={boxRef} className="relative max-h-[22rem] overflow-auto py-2 font-mono text-[14px] leading-[1.6] sm:text-[15px] lg:text-[14px]">
         {lines.map((toks, i) => {
