@@ -119,7 +119,7 @@ export default function DecisionTree({ run, index }: { run: BTRun; index: number
                 textAnchor="middle"
                 dominantBaseline="central"
                 fontSize={n.label.length > 2 ? 10 : 12}
-                fontFamily="var(--font-geist-mono), monospace"
+                fontFamily="var(--font-plex-mono), monospace"
                 fill={st === "open" ? "#1f2430" : st === "closed" ? "var(--fg)" : "#fff"}
                 opacity={st === "closed" ? 0.6 : 1}
               >

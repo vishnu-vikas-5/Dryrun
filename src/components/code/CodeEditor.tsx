@@ -8,6 +8,58 @@ loader.config({ paths: { vs: "/vendor/monaco/vs" } });
 type MonacoEditor = Parameters<OnMount>[0];
 type Monaco = Parameters<OnMount>[1];
 
+/** Editor themes that match the site's paper (light) and charcoal (dark) colors. */
+function defineThemes(monaco: Monaco) {
+  monaco.editor.defineTheme("dryrun-light", {
+    base: "vs",
+    inherit: true,
+    rules: [
+      { token: "keyword", foreground: "8a3fb0" },
+      { token: "string", foreground: "2b7a4b" },
+      { token: "number", foreground: "b0541a" },
+      { token: "comment", foreground: "968d7d", fontStyle: "italic" },
+      { token: "identifier", foreground: "1c1a16" },
+      { token: "delimiter", foreground: "5a5348" },
+    ],
+    colors: {
+      "editor.background": "#fbf9f3",
+      "editor.foreground": "#1c1a16",
+      "editorLineNumber.foreground": "#b3aa98",
+      "editorLineNumber.activeForeground": "#1c1a16",
+      "editorCursor.foreground": "#d4461c",
+      "editor.selectionBackground": "#f6dfd3",
+      "editor.inactiveSelectionBackground": "#efe6d6",
+      "editorIndentGuide.background1": "#ece6d8",
+      "editorGutter.background": "#fbf9f3",
+      "scrollbarSlider.background": "#d9d0bd80",
+    },
+  });
+  monaco.editor.defineTheme("dryrun-dark", {
+    base: "vs-dark",
+    inherit: true,
+    rules: [
+      { token: "keyword", foreground: "d49af0" },
+      { token: "string", foreground: "9fd3a0" },
+      { token: "number", foreground: "f2a86b" },
+      { token: "comment", foreground: "7a7364", fontStyle: "italic" },
+      { token: "identifier", foreground: "ece6d8" },
+      { token: "delimiter", foreground: "b3ab9b" },
+    ],
+    colors: {
+      "editor.background": "#1d1c18",
+      "editor.foreground": "#ece6d8",
+      "editorLineNumber.foreground": "#5d574c",
+      "editorLineNumber.activeForeground": "#ece6d8",
+      "editorCursor.foreground": "#ff6b3d",
+      "editor.selectionBackground": "#4a2e22",
+      "editor.inactiveSelectionBackground": "#33302a",
+      "editorIndentGuide.background1": "#2c2a24",
+      "editorGutter.background": "#1d1c18",
+      "scrollbarSlider.background": "#36332b80",
+    },
+  });
+}
+
 interface Props {
   value: string;
   onChange: (v: string) => void;
@@ -41,7 +93,7 @@ export default function CodeEditor({ value, onChange, language, currentLine, err
 
   useEffect(() => {
     // Monaco measures glyphs itself, so give it the real font name, not a CSS variable.
-    const mono = getComputedStyle(document.documentElement).getPropertyValue("--font-geist-mono").trim();
+    const mono = getComputedStyle(document.documentElement).getPropertyValue("--font-plex-mono").trim();
     if (mono) setFontFamily(`${mono}, ui-monospace, SFMono-Regular, Menlo, monospace`);
   }, []);
 
@@ -69,7 +121,7 @@ export default function CodeEditor({ value, onChange, language, currentLine, err
     if (errorLine) {
       decos.push({
         range: new monaco.Range(errorLine, 1, errorLine, 1),
-        options: { isWholeLine: true, className: "dr-error-line", overviewRuler: { color: "#e5484d", position: monaco.editor.OverviewRulerLane.Full } },
+        options: { isWholeLine: true, className: "dr-error-line", overviewRuler: { color: "#d4461c", position: monaco.editor.OverviewRulerLane.Full } },
       });
     }
     if (currentLine) {
@@ -91,7 +143,8 @@ export default function CodeEditor({ value, onChange, language, currentLine, err
       value={value}
       onChange={(v) => onChange(v ?? "")}
       language={language}
-      theme={dark ? "vs-dark" : "vs"}
+      theme={dark ? "dryrun-dark" : "dryrun-light"}
+      beforeMount={defineThemes}
       onMount={onMount}
       loading={<div className="grid h-full place-items-center text-sm text-muted">Loading editor…</div>}
       options={{
