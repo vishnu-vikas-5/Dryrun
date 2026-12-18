@@ -32,7 +32,7 @@ const Cell = memo(function Cell({ color, kind, weight }: { color: string; kind: 
       {weight && <span className="absolute inset-[30%] rounded-full" style={{ background: "var(--v-weight)" }} />}
       {kind && (
         <span
-          className="absolute inset-[12%] grid place-items-center rounded-[30%] text-[9px] font-bold text-white shadow-sm"
+          className="absolute inset-[10%] grid place-items-center rounded-[2px] font-mono text-[9px] font-medium text-white"
           style={{ background: kind === "start" ? "var(--v-start)" : "var(--v-end)" }}
         >
           {kind === "start" ? "S" : "E"}
@@ -108,7 +108,7 @@ export default function GridView(props: Props) {
       onPointerMove={onMove}
       onPointerUp={onUp}
       onPointerCancel={onUp}
-      className="grid w-full touch-none select-none gap-px overflow-hidden rounded-lg border border-border bg-border"
+      className="grid w-full touch-none select-none gap-px overflow-hidden rounded-[4px] border border-border bg-border"
       style={{ gridTemplateColumns: `repeat(${grid.cols}, minmax(0, 1fr))` }}
       role="application"
       aria-label="Pathfinding grid. Drag to draw walls; drag S or E to move them."

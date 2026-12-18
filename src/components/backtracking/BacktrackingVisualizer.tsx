@@ -48,7 +48,7 @@ export default function BacktrackingVisualizer() {
   const caption = step && (
     <span>
       <span
-        className="mr-2 rounded-md px-1.5 py-0.5 text-xs font-medium"
+        className="mr-2 rounded-[3px] px-1.5 py-0.5 font-mono text-[11px] uppercase tracking-wide"
         style={{
           background:
             step.phase === "prune"
@@ -66,14 +66,16 @@ export default function BacktrackingVisualizer() {
   );
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_28rem]">
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_28rem] lg:gap-6">
       <section className="flex min-w-0 flex-col gap-3">
-        <div className="flex gap-1 overflow-x-auto rounded-xl bg-surface-2 p-1 text-sm [scrollbar-width:none]">
+        <div className="tabs" role="tablist" aria-label="Algorithm">
           {BT_ORDER.map((id) => (
             <button
               key={id}
               onClick={() => chooseAlgo(id)}
-              className={`shrink-0 rounded-lg px-3 py-1.5 ${algo === id ? "bg-surface font-medium text-fg shadow-sm" : "text-muted hover:text-fg"}`}
+              role="tab"
+              aria-selected={algo === id}
+              className="tab"
             >
               {BACKTRACKS[id].info.name}
             </button>
@@ -99,7 +101,7 @@ export default function BacktrackingVisualizer() {
           <div className="flex flex-wrap items-center gap-3 border-t border-border pt-3 text-sm">
             <label className="flex items-center gap-2 text-muted">
               {algo === "nqueens" ? "Board" : "Input"}
-              <select value={opt} onChange={(e) => setOpt(Number(e.target.value))} className="rounded-lg border border-border bg-surface px-2 py-1.5 text-fg">
+              <select value={opt} onChange={(e) => setOpt(Number(e.target.value))} className="h-9 border border-border bg-surface px-2 text-fg">
                 {bt.options.map((o, i) => (
                   <option key={o.label} value={i}>
                     {o.label}
@@ -121,7 +123,7 @@ export default function BacktrackingVisualizer() {
           </div>
         </div>
       </section>
-      <aside className="flex min-w-0 flex-col gap-4">
+      <aside className="flex min-w-0 flex-col gap-5">
         <CodePanel code={bt.code} line={step?.line ?? 0} />
         <InfoPanel info={bt.info} />
       </aside>

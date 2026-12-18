@@ -7,7 +7,7 @@ export default function QueensBoard({ n, step }: { n: number; step: BTStep }) {
   const attackers = new Set((trial?.attackers ?? []).map(([r, c]) => `${r},${c}`));
   return (
     <div
-      className="grid aspect-square w-full max-w-[18rem] overflow-hidden rounded-xl border border-border"
+      className="grid aspect-square w-full max-w-[18rem] overflow-hidden rounded-[4px] border border-fg"
       style={{ gridTemplateColumns: `repeat(${n}, minmax(0, 1fr))` }}
       role="img"
       aria-label={`Board with ${queens.length} queens placed`}

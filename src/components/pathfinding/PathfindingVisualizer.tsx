@@ -110,14 +110,16 @@ export default function PathfindingVisualizer() {
   const done = player.atEnd;
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_28rem]">
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_28rem] lg:gap-6">
       <section className="flex min-w-0 flex-col gap-3">
-        <div className="flex gap-1 overflow-x-auto rounded-xl bg-surface-2 p-1 text-sm [scrollbar-width:none]">
+        <div className="tabs" role="tablist" aria-label="Algorithm">
           {PATH_ORDER.map((id) => (
             <button
               key={id}
               onClick={() => chooseAlgo(id)}
-              className={`shrink-0 rounded-lg px-3 py-1.5 ${algo === id ? "bg-surface font-medium text-fg shadow-sm" : "text-muted hover:text-fg"}`}
+              role="tab"
+              aria-selected={algo === id}
+              className="tab"
             >
               {id === "astar" ? "A*" : id === "dijkstra" ? "Dijkstra" : id.toUpperCase()}
             </button>
@@ -126,26 +128,26 @@ export default function PathfindingVisualizer() {
 
         <div ref={boxRef} className="card flex flex-col gap-3 p-3 sm:p-4">
           <div className="flex flex-wrap items-center gap-2 text-sm">
-            <div className="flex rounded-lg border border-border p-0.5" role="radiogroup" aria-label="Drawing tool">
+            <div className="flex rounded-[5px] border border-border p-0.5" role="radiogroup" aria-label="Drawing tool">
               {(["wall", "weight", "erase"] as Tool[]).map((t) => (
                 <button
                   key={t}
                   role="radio"
                   aria-checked={tool === t}
                   onClick={() => setTool(t)}
-                  className={`rounded-md px-2.5 py-1 capitalize ${tool === t ? "bg-accent-soft text-accent" : "text-muted hover:text-fg"}`}
+                  className={`rounded-[3px] px-2.5 py-1 capitalize transition-colors ${tool === t ? "bg-fg text-bg" : "text-muted hover:text-fg"}`}
                 >
                   {t}
                 </button>
               ))}
             </div>
-            <button onClick={newMaze} className="rounded-lg border border-border px-3 py-1.5 hover:bg-surface-2">
+            <button onClick={newMaze} className="btn h-9 px-3">
               Generate maze
             </button>
-            <button onClick={() => clear("walls")} className="rounded-lg px-2.5 py-1.5 text-muted hover:bg-surface-2 hover:text-fg">
+            <button onClick={() => clear("walls")} className="btn btn-quiet h-9 px-2.5">
               Clear walls
             </button>
-            <button onClick={() => clear("all")} className="rounded-lg px-2.5 py-1.5 text-muted hover:bg-surface-2 hover:text-fg">
+            <button onClick={() => clear("all")} className="btn btn-quiet h-9 px-2.5">
               Reset
             </button>
           </div>
@@ -185,7 +187,7 @@ export default function PathfindingVisualizer() {
           </div>
         </div>
       </section>
-      <aside className="flex min-w-0 flex-col gap-4">
+      <aside className="flex min-w-0 flex-col gap-5">
         <CodePanel code={meta.code} line={result.steps[step]?.line ?? 0} />
         <InfoPanel info={meta.info} />
       </aside>

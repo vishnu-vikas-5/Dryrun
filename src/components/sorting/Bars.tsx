@@ -28,11 +28,11 @@ export default function Bars({ step, max, showValues, className }: Props) {
         return (
           <div key={i} className="relative flex h-full min-w-0 flex-1 items-end" style={{ background: inRange ? "var(--v-range)" : undefined }}>
             <div
-              className="w-full rounded-t-[3px] transition-[height] duration-150 ease-out"
+              className="w-full rounded-t-[1px] transition-[height] duration-150 ease-out"
               style={{ height: `${Math.max(2, (v / max) * 100)}%`, background: color }}
             />
             {showValues && (
-              <span className="absolute inset-x-0 bottom-1 text-center font-mono text-[10px] font-medium text-white mix-blend-normal" style={{ textShadow: "0 1px 2px rgba(0,0,0,.45)" }}>
+              <span className="absolute inset-x-0 -bottom-5 text-center font-mono text-[10px] text-muted">
                 {v}
               </span>
             )}

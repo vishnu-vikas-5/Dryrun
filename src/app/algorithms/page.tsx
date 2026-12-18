@@ -1,4 +1,5 @@
 import Link from "next/link";
+import PageHead from "@/components/PageHead";
 
 export const metadata = { title: "Algorithms" };
 
@@ -41,30 +42,33 @@ const GROUPS = [
 
 export default function AlgorithmsPage() {
   return (
-    <main className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">Watch an algorithm</h1>
-      <p className="mt-1 text-muted">Pick one to see it run step by step, with its code beside it.</p>
-      <div className="mt-6 grid gap-4 md:grid-cols-2">
-        {GROUPS.map((g) => (
-          <div key={g.title} className="card flex flex-col p-5">
-            <Link href={g.href} className="text-lg font-semibold hover:text-accent">
-              {g.title}
-            </Link>
-            <p className="mt-1 text-sm text-muted">{g.desc}</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {g.items.map(([label, id]) => (
-                <Link
-                  key={id}
-                  href={`${g.href}?algo=${id}`}
-                  className="rounded-lg border border-border px-3 py-1.5 text-sm hover:border-accent hover:text-accent"
-                >
-                  {label}
-                </Link>
-              ))}
+    <main className="mx-auto w-full max-w-5xl flex-1 px-4 py-8 sm:px-6 sm:py-12">
+      <PageHead chapter="Chapters 01 to 03" title="Watch an algorithm">
+        Pick one to see it run step by step, with its code beside it and the current line marked.
+      </PageHead>
+      <ol className="border-t border-fg">
+        {GROUPS.map((g, gi) => (
+          <li key={g.title} className="grid gap-x-6 gap-y-2 border-b border-border py-6 sm:grid-cols-[4rem_1fr]">
+            <span className="font-mono text-sm text-muted">0{gi + 1}</span>
+            <div>
+              <Link href={g.href} className="group inline-flex items-baseline gap-2">
+                <h2 className="font-serif text-3xl leading-none transition-colors group-hover:text-accent">{g.title}</h2>
+                <span aria-hidden="true" className="text-muted transition-transform group-hover:translate-x-1 group-hover:text-accent">
+                  →
+                </span>
+              </Link>
+              <p className="mt-2 text-[15px] text-muted">{g.desc}</p>
+              <div className="mt-4 flex flex-wrap gap-2">
+                {g.items.map(([label, id]) => (
+                  <Link key={id} href={`${g.href}?algo=${id}`} className="btn h-9 px-3 text-sm font-normal">
+                    {label}
+                  </Link>
+                ))}
+              </div>
             </div>
-          </div>
+          </li>
         ))}
-      </div>
+      </ol>
     </main>
   );
 }

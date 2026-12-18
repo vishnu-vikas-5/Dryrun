@@ -35,14 +35,16 @@ export default function SortingVisualizer() {
   }
 
   return (
-    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_28rem]">
+    <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_28rem] lg:gap-6">
       <section className="flex min-w-0 flex-col gap-3">
-        <div className="flex gap-1 overflow-x-auto rounded-xl bg-surface-2 p-1 text-sm [scrollbar-width:none]">
+        <div className="tabs" role="tablist" aria-label="Algorithm">
           {SORT_ORDER.map((id) => (
             <button
               key={id}
               onClick={() => chooseAlgo(id)}
-              className={`shrink-0 rounded-lg px-3 py-1.5 ${algo === id ? "bg-surface font-medium text-fg shadow-sm" : "text-muted hover:text-fg"}`}
+              role="tab"
+              aria-selected={algo === id}
+              className="tab"
             >
               {SORTS[id].info.name.replace(" sort", "")}
             </button>
@@ -50,7 +52,7 @@ export default function SortingVisualizer() {
         </div>
 
         <div className="card flex flex-col gap-3 p-3 sm:p-4">
-          <div className="h-56 sm:h-72">{step && <Bars step={step} max={max} showValues={array.length <= 24} />}</div>
+          <div className={`h-56 sm:h-72 ${array.length <= 24 ? "pb-5" : ""}`}>{step && <Bars step={step} max={max} showValues={array.length <= 24} />}</div>
           <PlayerControls player={player} caption={step?.note} />
           <div className="flex flex-wrap items-center gap-3 border-t border-border pt-3 text-sm">
             <label className="flex items-center gap-2 text-muted">
@@ -58,7 +60,7 @@ export default function SortingVisualizer() {
               <input type="range" min={5} max={80} value={size} onChange={(e) => setSize(Number(e.target.value))} className="w-28" aria-label="Array size" />
               <span className="w-6 tabular-nums text-fg">{size}</span>
             </label>
-            <button onClick={() => setArray(randomArray(size))} className="rounded-lg border border-border px-3 py-1.5 hover:bg-surface-2">
+            <button onClick={() => setArray(randomArray(size))} className="btn h-9 px-3">
               Shuffle
             </button>
             <div className="w-full sm:ml-auto sm:w-auto">
@@ -74,7 +76,7 @@ export default function SortingVisualizer() {
           </div>
         </div>
       </section>
-      <aside className="flex min-w-0 flex-col gap-4">
+      <aside className="flex min-w-0 flex-col gap-5">
         <CodePanel code={sort.code} line={step?.line ?? 0} />
         <InfoPanel info={sort.info} />
       </aside>
