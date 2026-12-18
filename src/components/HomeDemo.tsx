@@ -32,15 +32,24 @@ export default function HomeDemo() {
 
   const step = steps[Math.min(player.index, steps.length - 1)];
   return (
-    <div className="card relative overflow-hidden p-4 sm:p-5">
-      <div className="mb-3 flex items-center justify-between text-sm">
-        <span className="font-medium">{SORTS[algo].info.name}</span>
-        <button onClick={player.toggle} className="rounded-md px-2 py-1 text-xs text-muted hover:bg-surface-2 hover:text-fg">
-          {player.playing ? "Pause" : reduced ? "Play demo" : "Play"}
-        </button>
+    <figure className="m-0">
+      <div className="card overflow-hidden">
+        <div className="flex items-center justify-between border-b border-border px-4 py-2.5">
+          <span className="label">
+            {SORTS[algo].info.name} <span className="opacity-60">· n = {array.length}</span>
+          </span>
+          <button onClick={player.toggle} className="btn btn-quiet h-7 px-2 font-mono text-xs">
+            {player.playing ? "pause" : reduced ? "play demo" : "play"}
+          </button>
+        </div>
+        <div className="h-44 px-4 pt-4 sm:h-60">{step && <Bars step={step} max={100} />}</div>
+        <p className="h-9 truncate border-t border-border px-4 pt-2.5 font-mono text-xs text-muted">
+          {player.index + 1}/{steps.length} · {step?.note}
+        </p>
       </div>
-      <div className="h-44 sm:h-56">{step && <Bars step={step} max={100} />}</div>
-      <p className="mt-3 h-5 truncate text-xs text-muted">{step?.note}</p>
-    </div>
+      <figcaption className="mt-2 text-sm text-muted">
+        <span className="font-serif text-base italic text-fg">Fig. 1</span> — a new array every round, sorted live in your browser.
+      </figcaption>
+    </figure>
   );
 }
